@@ -10,6 +10,96 @@
 
 const animations = [
   {
+    slug: 'world-cup-finals',
+    title: 'Every World Cup Final',
+    date: '2026-11-30',
+    duration: '1:18',
+    summary:
+      'Every men\'s World Cup final from 1930 to 2022, goal by goal on the pitch, with each country\'s finals and titles adding up.',
+    poster: '/media/animations/world-cup-finals/world-cup-finals-poster-v1.jpg',
+    player: '/media/animations/world-cup-finals/player.html',
+  },
+  {
+    slug: 'billboard-number-ones',
+    title: 'Ten Years of Billboard Number Ones',
+    date: '2026-11-30',
+    duration: '1:16',
+    summary:
+      'Every Hot 100 number one since December 2016, week by week, placed on the map where each act comes from.',
+    poster: '/media/animations/billboard-number-ones/billboard-number-ones-poster-v1.jpg',
+    player: '/media/animations/billboard-number-ones/player.html',
+  },
+  {
+    slug: 'wildfires-2020',
+    title: 'America\'s 2020 Fire Season',
+    date: '2026-11-30',
+    duration: '1:16',
+    summary:
+      'Every western wildfire of 1,000 acres or more from June to October 2020, drawn at its burned size and coloured by cause.',
+    poster: '/media/animations/wildfires-2020/wildfires-2020-poster-v1.jpg',
+    player: '/media/animations/wildfires-2020/player.html',
+  },
+  {
+    slug: 'volcanoes',
+    title: 'Explosive Volcanoes and Their Dead',
+    date: '2026-11-30',
+    duration: '1:16',
+    summary:
+      'The explosive eruptions in NOAA\'s record of significant eruptions, from Tambora to today, and the deaths each one caused.',
+    poster: '/media/animations/volcanoes/volcanoes-poster-v1.jpg',
+    player: '/media/animations/volcanoes/player.html',
+  },
+  {
+    slug: 'subways',
+    title: 'London vs New York Subways',
+    date: '2026-11-30',
+    duration: '1:19',
+    summary:
+      'Every London Underground and New York subway station still open, appearing on the day it opened, with the lines between them.',
+    poster: '/media/animations/subways/subways-poster-v1.jpg',
+    player: '/media/animations/subways/player.html',
+  },
+  {
+    slug: 'asteroids',
+    title: 'Large Asteroids Near Earth',
+    date: '2026-11-30',
+    duration: '1:15',
+    summary:
+      'Every near-Earth asteroid about a kilometre or larger, from 1930 to today, with the closest passes followed in to Earth.',
+    poster: '/media/animations/asteroids/asteroids-poster-v1.jpg',
+    player: '/media/animations/asteroids/player.html',
+  },
+  {
+    slug: 'nuclear-reactors',
+    title: 'Every Nuclear Reactor, On and Off',
+    date: '2026-11-30',
+    duration: '1:16',
+    summary:
+      'Every nuclear power reactor switching on and shutting down across the US, Europe and Japan, with the world\'s nuclear electricity.',
+    poster: '/media/animations/nuclear-reactors/nuclear-reactors-poster-v1.jpg',
+    player: '/media/animations/nuclear-reactors/player.html',
+  },
+  {
+    slug: 'cholera-1854',
+    title: 'Broad Street, 1854',
+    date: '2026-11-30',
+    duration: '1:17',
+    summary:
+      'The Soho cholera outbreak John Snow mapped, death by death on his street map, until the pump handle came off.',
+    poster: '/media/animations/cholera-1854/cholera-1854-poster-v1.jpg',
+    player: '/media/animations/cholera-1854/player.html',
+  },
+  {
+    slug: 'nobel-prizes',
+    title: 'Where Nobel Science Prizes Went',
+    date: '2026-11-30',
+    duration: '1:18',
+    summary:
+      'Every Nobel Prize in physics, chemistry and medicine, placed at the winner\'s institution, as the centre of science crosses the Atlantic.',
+    poster: '/media/animations/nobel-prizes/nobel-prizes-poster-v1.jpg',
+    player: '/media/animations/nobel-prizes/player.html',
+  },
+  {
     slug: 'earthquakes',
     title: 'Every Big Earthquake Since 1900',
     date: '2026-11-27',
