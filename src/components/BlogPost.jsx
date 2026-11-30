@@ -611,6 +611,7 @@ function BlogPost() {
                       // Also extract just the first paragraph for a preview
                       let processedHtml = mod.html
                         .replace(/<h1[^>]*>.*?<\/h1>/gi, '') // Remove h1
+                        .replace(/<blockquote[\s\S]*?<\/blockquote>/gi, '') // Skip disclosure boxes so the preview is the note's own first paragraph
                         // Keep external links functioning, but replace wiki links with spans
                         .replace(/\[\[(.*?)\]\]/g, '<span class="wiki-link">$1</span>');
                       
