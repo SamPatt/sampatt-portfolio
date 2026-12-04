@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:pacifica-1971-unidentified-speaker-judd-marmor}}
+
 {{note:yemen-dhayl-rawh-al-ruh-princeton}}
 
 {{note:smillie-diary-unsigned-letters}}
