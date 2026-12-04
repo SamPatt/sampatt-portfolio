@@ -32,11 +32,17 @@ So I set agents loose on the problem.
 
 ## What counts as a finding
 
-These are small findings. Typical ones are a catalogue that names the wrong place, a petition recorded as rejected when part of it succeeded, a death that no reference work records, or a person nobody had connected to a file. Each note says what we think is new, what was already known, and which sources we could not check. Where the holding institution can fix its records, I'm sending corrections.
+These are small findings. Typical ones are a catalogue that names the wrong place, a petition recorded as rejected when part of it succeeded, a death that no reference work records, or a person nobody had connected to a file. Each note says what we think is new, what was already known, and which sources we could not check. Where a catalogue is wrong, the note says what should change.
 
 The list below grows as new findings are verified, newest first.
 
 ## Findings
+
+{{note:yemen-dhayl-rawh-al-ruh-princeton}}
+
+{{note:smillie-diary-unsigned-letters}}
+
+{{note:itaborai-slave-baptism-book-lost-leaves}}
 
 {{note:al-kown-new-york-arabic-weekly-1907-1912}}
 

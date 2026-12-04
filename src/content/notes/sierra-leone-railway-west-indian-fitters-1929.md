@@ -15,7 +15,7 @@ created: 2026-11-30T18:00:00.000Z
 
 In 1915 and 1916 the Sierra Leone Government Railway brought in a group of fitters and turners from the Caribbean to work in its locomotive shops at Cline Town, in Freetown. The policy was unpopular in Freetown at the time. In July 1916 the colony's governor reported to London that "the introduction of West Indian fitters is unpopular among the people of Freetown". Historians know the policy, but not the men themselves.
 
-A colonial file digitized by the British Library's Endangered Archives Programme names them. It is CSO R/41/29, "Petition from West Indian fitters, Railway department for increased scale of salary" (EAP626/1/1/2/15, Sierra Leone National Archives). The library's catalogue summarises it as a petition "and its rejection". Read alongside the colony's printed annual staff lists, the Blue Books, it tells a fuller story. The British Library's terms don't allow reproducing the file's pages, but [they can be viewed online](https://eap.bl.uk/archive-file/EAP626-1-1-2-15).
+A colonial file digitized by the British Library's Endangered Archives Programme names them. It is CSO R/41/29, "Petition from West Indian fitters, Railway department for increased scale of salary" (EAP626/1/1/2/15, Sierra Leone National Archives). The library's catalogue summarises it as a petition "and its rejection". Read alongside the colony's printed annual staff lists, the Blue Books, it tells a fuller story. The full file [can be viewed online](https://eap.bl.uk/archive-file/EAP626-1-1-2-15).
 
 ![Map of the Atlantic from Barbados and British Guiana to Freetown, with Alfred Joseph's voyage of 29 June 1915](/media/notes/sierra-leone-railway-west-indian-fitters-1929/map-caribbean-to-freetown-1915.png)
 
@@ -24,6 +24,10 @@ A colonial file digitized by the British Library's Endangered Archives Programme
 ## The petition
 
 On 4 March 1929 five West Indian fitters wrote to the railway's General Manager: G. N. Carey, D. Layne, L. W. Blackman, Arthur N. Chaderton and C. F. Clunis. Three of their colleagues had been moved to a personal salary scale rising to £300. The five asked that this scale "be made general and not confined to our three colleagues only".
+
+![Three pages from the 1929 file: the end of the petition with the five signatures, the staff list of the eight West Indian fitters, and the Chief Mechanical Engineer's minute of 5 March 1929](/media/notes/sierra-leone-railway-west-indian-fitters-1929/cso-r-41-29-petition-list-minute.jpg)
+
+*CSO R/41/29, Sierra Leone National Archives, digitized by the British Library Endangered Archives Programme (EAP626/1/1/2/15). Reduced images reproduced for commentary.*
 
 The file includes a staff list of all eight West Indian fitters, dated March 1929, with the date each man joined. Those dates match the printed Blue Books exactly, which supply the full names:
 

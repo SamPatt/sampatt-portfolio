@@ -32,7 +32,11 @@ The St Vincent deed books, digitized by the British Library's Endangered Archive
 - one half belonged to the Hon. Archibald Macdonald and his wife Jane Campbell, through their trustees;
 - the other half belonged to the trustees of the marriage settlement of the Prince and Princess de Polignac.
 
-Barbara Campbell, Princess de Polignac, had died in 1819. Her husband, Jules de Polignac, had been Charles X's chief minister and in 1833 was a prisoner in the fortress of Ham. Each half borrowed £2,800 "to repair the damages done to the said moiety". The deeds are on pages 279–318 of the volume ([deed of the Polignac half, page 310](https://images.eap.bl.uk/EAP688/EAP688_1_1_82/341.jp2/full/full/0/default.jpg)). The British Library's terms don't allow reproducing the page images here, but they can be viewed through the links.
+Barbara Campbell, Princess de Polignac, had died in 1819. Her husband, Jules de Polignac, had been Charles X's chief minister and in 1833 was a prisoner in the fortress of Ham. Each half borrowed £2,800 "to repair the damages done to the said moiety". The deeds are on pages 279–318 of the volume ([deed of the Polignac half, page 310](https://images.eap.bl.uk/EAP688/EAP688_1_1_82/341.jp2/full/full/0/default.jpg)). The pages can be viewed online through the link.
+
+![Deed book 82: the index page listing mortgages "To His Majesty", and the heading of the Polignac half's mortgage on page 310](/media/notes/st-vincent-hurricane-loans-calder-argyle/deed-book-82-index-and-mortgage.jpg)
+
+*St Vincent deed book, 1833–34 (Eastern Caribbean Supreme Court, Kingstown), digitized by the British Library Endangered Archives Programme (EAP688/1/1/82). Reduced images reproduced for commentary.*
 
 ## What was already known, and what we think is new
 

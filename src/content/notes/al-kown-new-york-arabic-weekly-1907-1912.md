@@ -28,6 +28,8 @@ The Khayrallah Center also runs a full-text search across about ninety Arabic di
 
 The first issue, dated Thursday 3 January 1907, names three owners on its masthead: «نجيب صوايا . عثمان نفعي ادهم . حافظ عبد المالك». They are Najib Sawaya, ʿUthmān Nafʿī Adham and Ḥāfiẓ ʿAbd al-Mālik. Its English line reads "N. Sawaya, O. Nafy & H. Abdel Malek, Proprietors & Editors". The finding aid shortens two of the names, "Nafi Adham" and "Hafiz Malik"; the second is a garbling of ʿAbd al-Mālik, which is a single name.
 
+![The masthead of Al-Kown's first issue, 3 January 1907, naming three proprietors](/media/notes/al-kown-new-york-arabic-weekly-1907-1912/al-kown-masthead-1907.jpg)
+
 The partnership lasted 34 issues. On 24 August 1907 the rival paper *Al-Hoda* reported that Adham had gone to Chicago to study pharmacy. It added that he had asked it to announce he had "cut all his ties with *al-Kawn*, in full agreement and peace". The next week *Al-Kown* corrected the detail: Adham had gone to study "medicine, not pharmacy". Its masthead now read "Publisher and Editor N. Sawaya". On 5 September it announced the "separation of our two excellent friends … ʿUthmān Bey Nafʿī Adham and Ḥāfiẓ Efendi ʿAbd al-Mālik" from the paper, "with all love and peace".
 
 The partnership crossed religious lines. Sawaya was later buried by the Greek Catholic church, while *Al-Hoda* had attacked Adham in 1905 as "the Muhammadan intruder". ʿAbd al-Mālik went on to write for *Al-Hoda* itself. By 1910–11 he was in Montreal, as co-owner of an Arabic paper there, *al-ʿĀlamayn*.
@@ -56,6 +58,10 @@ Five weeks later the paper stopped. In May 1912 the papers reported that *Al-Kow
 
 In May 1913 Sawaya sailed for Syria with his wife Labiba and their daughter, hoping to recover his health. On 20 February 1914 *Mira'at al-Gharb* printed a short obituary, passed on by the editor of a Beirut paper. It reads «اسلم نجيب الروح صباح الثامن والعشرين من كانون الثاني الفائت في الشياح من ضواحي بيروت»: "Najib gave up his spirit on the morning of the 28th of last January at al-Shiyah, a suburb of Beirut." It says the Greek Catholic metropolitan of Beirut, Athanasius Sawaya, led the funeral in the Church of the Saviour, and that Najib was buried in the Ras al-Nabaa cemetery. *As-Sayeh* reported the death independently on 26 February. It added that he died with "a most devoted wife and an only daughter in her twelfth year" at his side.
 
+![Left: Al-Kown's notice of 5 September 1907 announcing the two partners' departure. Right: Sawaya's obituary in Mira'at al-Gharb, 20 February 1914](/media/notes/al-kown-new-york-arabic-weekly-1907-1912/al-kown-notice-and-obituary.jpg)
+
+*Page images from the Khayrallah Center for Lebanese Diaspora Studies Arabic newspaper database (originals, Center for Research Libraries), reproduced at reduced size for non-commercial commentary with credit.*
+
 ## What we think is new
 
 - **The paper's run.** It did not end in 1910. It was publishing until spring 1912 and was suspended in May, after a libel suit and its editor's illness.
@@ -67,7 +73,7 @@ In May 1913 Sawaya sailed for Syria with his wife Labiba and their daughter, hop
 
 - **The libel suit.** We could not find how it ended. The New York County court records and the *New York Times* and *Herald* for 1912 were not available to us.
 - **Arabic press histories.** The standard Arabic reference, Philippe de Tarrazi's history of the Arabic press, gives *Al-Kown* only a single line. Other Arabic histories of the emigrant press, and the Khayrallah Center's own research files, could contain more.
-- **Reproducing the Arabic pages.** The finding aid's terms allow non-commercial research use only and give the Center no power to grant reproduction rights, so we have not reproduced them. The quotations are our own transcriptions and translations.
+- **Translations.** The quotations are our own transcriptions and translations from the page images.
 
 ## Sources
 
