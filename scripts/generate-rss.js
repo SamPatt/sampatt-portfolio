@@ -17,6 +17,29 @@ const BLOG_DIR = path.join(__dirname, '../src/content/blog');
 const NOTES_DIR = path.join(__dirname, '../src/content/notes');
 const OUTPUT_DIR = path.join(__dirname, '../dist');
 
+// Link-preview cards in public/media/og/, rendered by scripts/generate-og-images.js.
+// Keep in step with OG_VERSION there (new filename = preview caches refetch).
+const OG_IMAGE_VERSION = 'v1';
+export const ogImage = (name) => `${SITE_URL}/media/og/${name}-${OG_IMAGE_VERSION}.png`;
+
+// Section pages get their own preview instead of the home page's.
+export const SECTION_PAGES = [
+  { route: 'notes', title: 'Notes', image: 'notes', description: "Sam Patterson's research notes: archives, history, books, data and AI." },
+  { route: 'blog', title: 'Blog', image: 'blog', description: 'Essays by Sam Patterson on AI, software, self-hosting and technology.' },
+  { route: 'animations', title: 'Animations', image: 'animations', description: 'Short data animations about the scale of things in history, science and technology. Made for phones; sound on.' },
+  { route: 'now', title: 'Now', image: 'now', description: 'What Sam Patterson is working on these days.' },
+  { route: 'projects', title: 'Projects', image: 'projects', description: 'Things Sam Patterson has built.' },
+  { route: 'portfolio', title: 'Portfolio', image: 'projects', description: 'Things Sam Patterson has built.' },
+  { route: 'resume', title: 'Resume', image: 'resume', description: 'Sam Patterson: technical builder & communicator working at the intersection of AI, decentralization, and privacy.' },
+  { route: 'about', title: 'About', image: 'home', description: 'Sam Patterson: technical builder & communicator working at the intersection of AI, decentralization, and privacy.' },
+];
+
+function writeRouteHtml(outputDir, route, html) {
+  const dir = path.join(outputDir, ...route.split('/'));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+}
+
 // Initialize markdown parser matching the website configuration
 const md = new MarkdownIt({
   html: true,
@@ -179,6 +202,10 @@ export function renderOgHtml(
     /<meta name="description" content="[^"]*"/,
     () => `<meta name="description" content="${safeDescription}"`
   );
+  // The template's 1200x630 size tags only describe the og cards; drop them for any other image.
+  if (!safeImage.includes('/media/og/')) {
+    html = html.replace(/[ \t]*<meta property="og:image:(?:width|height)" content="[^"]*" \/>\n?/g, '');
+  }
 
   return html;
 }
@@ -422,7 +449,7 @@ export async function generateRSSFeed({
       title: frontmatter.title || 'Untitled',
       description: frontmatter.description || '',
       url: `${SITE_URL}/blog/${slug}`,
-      image: resolveAbsoluteUrl(frontmatter.image),
+      image: resolveAbsoluteUrl(frontmatter.image) || ogImage('blog'),
       type: 'article',
     });
 
@@ -439,7 +466,7 @@ export async function generateRSSFeed({
       title: frontmatter.title || slug,
       description: buildNoteDescription(frontmatter, noteContent),
       url: `${SITE_URL}/notes/${slug}`,
-      image: resolveAbsoluteUrl(frontmatter.image),
+      image: resolveAbsoluteUrl(frontmatter.image) || ogImage('notes'),
       type: 'article',
     });
 
@@ -456,7 +483,7 @@ export async function generateRSSFeed({
       title: animation.title,
       description: animation.summary || '',
       url: `${SITE_URL}/animations/${animation.slug}`,
-      image: resolveAbsoluteUrl(animation.poster),
+      image: resolveAbsoluteUrl(animation.poster) || ogImage('animations'),
       type: 'website',
     });
 
@@ -466,8 +493,45 @@ export async function generateRSSFeed({
     animationHtmlCount++;
   }
 
+  // Section pages (/notes, /blog, ...) and note tag pages
+  for (const section of SECTION_PAGES) {
+    writeRouteHtml(
+      outputDir,
+      section.route,
+      renderOgHtml(indexHtml, {
+        title: section.title,
+        description: section.description,
+        url: `${SITE_URL}/${section.route}`,
+        image: ogImage(section.image),
+        type: 'website',
+      })
+    );
+  }
+
+  const noteTags = new Set();
+  for (const { frontmatter } of sortedNotes) {
+    const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+    for (const tag of tags) {
+      const t = String(tag || '').trim();
+      if (/^[A-Za-z0-9_-]+$/.test(t)) noteTags.add(t);
+    }
+  }
+  for (const tag of noteTags) {
+    writeRouteHtml(
+      outputDir,
+      `notes/tags/${tag}`,
+      renderOgHtml(indexHtml, {
+        title: `Notes tagged #${tag}`,
+        description: `Sam Patterson's notes tagged #${tag}.`,
+        url: `${SITE_URL}/notes/tags/${tag}`,
+        image: ogImage('notes'),
+        type: 'website',
+      })
+    );
+  }
+
   console.log(
-    `RSS Generator: Generated OG HTML for ${blogHtmlCount} blog posts, ${noteHtmlCount} notes, and ${animationHtmlCount} animations.`
+    `RSS Generator: Generated OG HTML for ${SECTION_PAGES.length} sections, ${noteTags.size} note tags, ${blogHtmlCount} blog posts, ${noteHtmlCount} notes, and ${animationHtmlCount} animations.`
   );
   console.log('RSS Generator: Feed, sitemap, and metadata generation complete!');
 }

@@ -118,3 +118,14 @@ test('extractExcerpt strips shortcodes and footnotes cleanly', () => {
   assert.match(excerpt, /First paragraph/);
   assert.match(excerpt, /wiki-link/);
 });
+
+test('renderOgHtml keeps 1200x630 size tags only for og cards', () => {
+  const template = `<meta property="og:image" content="" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+`;
+  const card = renderOgHtml(template, { title: 'Notes', image: 'https://sampatt.com/media/og/notes-v1.png' });
+  assert.match(card, /og:image:width/);
+  const poster = renderOgHtml(template, { title: 'T', image: 'https://sampatt.com/media/animations/t/p.jpg' });
+  assert.doesNotMatch(poster, /og:image:(width|height)/);
+});
