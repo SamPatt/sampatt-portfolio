@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import PropTypes from 'prop-types';
 import '../App.css';
 import artificialAdvocatesPdf from '../assets/artificial_advocates.pdf';
 
@@ -234,6 +234,20 @@ function PortfolioSection({ title, description, items }) {
     </div>
   );
 }
+
+PortfolioSection.propTypes = {
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string.isRequired,
+      description: PropTypes.string,
+      link: PropTypes.string,
+      videoEmbed: PropTypes.string,
+      image: PropTypes.string,
+    })
+  ).isRequired,
+};
 
 function Portfolio() {
   return (

@@ -1,6 +1,7 @@
 name: Test Subscriber Notification
 
-# This workflow can be manually triggered
+# This workflow can be manually triggered.
+# It runs in test/draft mode and NEVER emails live production subscribers.
 on:
   workflow_dispatch:
     inputs:
@@ -14,28 +15,27 @@ jobs:
   test-notification:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '18'
-          
-      - name: Install marked
-        run: |
-          npm install marked
-          echo 'const marked = require("marked");
-          const content = process.argv[1];
-          console.log(marked.parse(content));' > render.js
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Create test blog post
+        if: inputs.test_file == 'test/test-blog-post.md'
         run: |
           mkdir -p test
-          cat > test/test-blog-post.md << EOF
+          cat > test/test-blog-post.md << 'EOF'
           ---
           title: Test Blog Post
           date: '2025-02-11'
           description: This is a test post for the notification system
+          send_newsletter: true
           ---
 
           # Testing Markdown Rendering
@@ -44,92 +44,17 @@ jobs:
 
           ## Key Features Being Tested
           - Markdown rendering in preview
-          - Proper from name in email
+          - Proper JSON serialization without shell escaping issues
           EOF
 
-      - name: Create Test Campaign
+      - name: Run Notification Script in Test/Draft Mode
         env:
+          TEST_FILE: ${{ inputs.test_file }}
           LISTMONK_URL: ${{ secrets.LISTMONK_URL }}
           LISTMONK_USERNAME: ${{ secrets.LISTMONK_USERNAME }}
           LISTMONK_API_KEY: ${{ secrets.LISTMONK_API_KEY }}
+          LISTMONK_TEST_LIST_ID: ${{ secrets.LISTMONK_TEST_LIST_ID }}
         run: |
-          file="${{ inputs.test_file }}"
-          
-          # Read the file content
-          content=$(cat $file)
-          
-          # Extract title and description from frontmatter
-          title=$(echo "$content" | sed -n '/^title:/s/^title: *//p')
-          description=$(echo "$content" | sed -n '/^description:/s/^description: *//p')
-          
-          # Get preview and render markdown
-          preview_content=$(echo "$content" | awk '/^---$/{n++;next} n==2{p=p ORS $0} END{print p}' | head -n 3)
-          preview=$(node render.js "$preview_content" | tr '\n' ' ' | sed 's/"/\\"/g')
-          
-          # Get slug from filename
-          slug=$(basename "$file" .md)
-          
-          # Create campaign JSON
-          json="{
-            \"name\": \"[TEST] New Post: $title\",
-            \"subject\": \"[TEST] New Blog Post: $title\",
-            \"lists\": [1],
-            \"from_email\": \"Sam Patterson <newsletter@sampatt.com>\",
-            \"type\": \"regular\",
-            \"content_type\": \"richtext\",
-              \"body\": \"<h1>$title</h1><p>$description</p><p>$preview</p><p><a href=\\\"https://sampatt.com/blog/$slug\\\">Read more &rarr;</a></p>\",
-            \"status\": \"draft\"
-          }"
-          
-          # Get available lists
-          echo "Fetching available lists..."
-          lists_response=$(curl -s -X GET \
-            -u "$LISTMONK_USERNAME:$LISTMONK_API_KEY" \
-            -H "Content-Type: application/json" \
-            "$LISTMONK_URL/api/lists")
-          echo "Lists response: $lists_response"
-
-          # Get the first list ID
-          list_id=$(echo "$lists_response" | grep -o '"id":[0-9]*' | head -n1 | cut -d':' -f2)
-          echo "Using list ID: $list_id"
-
-          # Update JSON with correct list ID
-          json="{
-            \"name\": \"[TEST] New Post: $title\",
-            \"subject\": \"[TEST] New Blog Post: $title\",
-            \"lists\": [$list_id],
-            \"from_email\": \"Sam Patterson <newsletter@sampatt.com>\",
-            \"type\": \"regular\",
-            \"content_type\": \"richtext\",
-            \"body\": \"<h1>$title</h1><p>$description</p><p>$preview</p><p><a href=\\\"https://sampatt.com/blog/$slug\\\">Read more →</a></p>\",
-            \"status\": \"draft\"
-          }"
-
-          # Create campaign
-          echo "Creating campaign..."
-          response=$(curl -s -X POST \
-            -u "$LISTMONK_USERNAME:$LISTMONK_API_KEY" \
-            -H "Content-Type: application/json" \
-            "$LISTMONK_URL/api/campaigns" \
-            -d "$json")
-          echo "Campaign creation response: $response"
-          
-          # Extract campaign ID and check for errors
-          if [[ $response == *"\"data\""* ]]; then
-            campaign_id=$(echo "$response" | grep -o '"id":[0-9]*' | head -n1 | cut -d':' -f2)
-            echo "Campaign created with ID: $campaign_id"
-            
-            # Start campaign
-            echo "Starting campaign..."
-            start_response=$(curl -s -X PUT \
-              -u "$LISTMONK_USERNAME:$LISTMONK_API_KEY" \
-              -H "Content-Type: application/json" \
-              "$LISTMONK_URL/api/campaigns/$campaign_id/status" \
-              -d '{"status":"running"}')
-            echo "Campaign start response: $start_response"
-            
-            echo "Created and started test campaign for: $title"
-          else
-            echo "Error creating campaign: $response"
-            exit 1
-          fi
+          # If LISTMONK_TEST_LIST_ID is configured, creates a DRAFT campaign on that test list only.
+          # Otherwise runs in dry-run mode so production subscribers are NEVER emailed.
+          node scripts/notify-subscribers.js --test --draft "$TEST_FILE"

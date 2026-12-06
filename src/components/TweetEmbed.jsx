@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useEffect, useRef } from 'react';
 
 const WIDGET_SCRIPT_SRC = 'https://platform.twitter.com/widgets.js';
@@ -113,6 +114,11 @@ const TweetEmbed = ({ tweetId, tweetUrl }) => {
       </a>
     </div>
   );
+};
+
+TweetEmbed.propTypes = {
+  tweetId: PropTypes.string,
+  tweetUrl: PropTypes.string.isRequired,
 };
 
 export default TweetEmbed;

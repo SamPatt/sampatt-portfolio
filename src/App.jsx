@@ -12,6 +12,7 @@ import Portfolio from "./pages/Portfolio";
 import Resume from "./pages/Resume";
 import Animations from "./pages/Animations";
 import Animation from "./pages/Animation";
+import NotFound from "./pages/NotFound";
 
 
 function App() {
@@ -43,6 +44,7 @@ function SiteLayout() {
           <Route path="/notes/:slug" element={<Note />} />
           <Route path="/now" element={<Now />} />
           <Route path="/animations" element={<Animations />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>

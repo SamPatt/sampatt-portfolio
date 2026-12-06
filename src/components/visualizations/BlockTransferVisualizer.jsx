@@ -5,7 +5,6 @@ const BLOCK_SIZE_BYTES = 2_545_182;
 const BITS_PER_BYTE = 8;
 const BLOCK_BITS = BLOCK_SIZE_BYTES * BITS_PER_BYTE; // 20,361,456 bits
 const GRID_SIZE = 100; // 10x10
-const GRID_DIMENSION = 10;
 
 const CHANNELS = [
   {
@@ -181,7 +180,6 @@ const BlockTransferVisualizer = () => {
                 <div className="transfer-lane-grid source">
                   {Array.from({ length: GRID_SIZE }, (_, idx) => (
                     <span
-                      // eslint-disable-next-line react/no-array-index-key
                       key={`src-${channel.id}-${idx}-${runId}`}
                       className={`transfer-cell${idx < srcCellsRemaining ? ' filled' : ''}`}
                     />
@@ -209,7 +207,6 @@ const BlockTransferVisualizer = () => {
                 <div className="transfer-lane-grid destination">
                   {Array.from({ length: GRID_SIZE }, (_, idx) => (
                     <span
-                      // eslint-disable-next-line react/no-array-index-key
                       key={`dst-${channel.id}-${idx}-${runId}`}
                       className={`transfer-cell${idx < destCellsFilled ? ' filled' : ''}`}
                     />

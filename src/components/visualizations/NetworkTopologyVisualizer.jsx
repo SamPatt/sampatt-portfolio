@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import '../ComponentStyles.css';
 
-const BITCOIN_NODE_COUNT = 23000;
-const HF_RECEIVER_COUNT = 23000;
 const DISPLAY_NODE_COUNT = 16;
 const DISPLAY_RECEIVER_COUNT = 16;
 
@@ -161,7 +159,6 @@ const NetworkTopologyVisualizer = () => {
                 <g className="broadcast-beams">
                   {Array.from({ length: 5 }, (_, idx) => (
                     <circle
-                      // eslint-disable-next-line react/no-array-index-key
                       key={`beam-${idx}`}
                       cx={ringData.centerX}
                       cy={ringData.centerY}
@@ -234,7 +231,6 @@ const NetworkTopologyVisualizer = () => {
                   const target = meshData.nodes[link.target];
                   return (
                     <line
-                      // eslint-disable-next-line react/no-array-index-key
                       key={`link-${link.source}-${link.target}`}
                       x1={source.x}
                       y1={source.y}

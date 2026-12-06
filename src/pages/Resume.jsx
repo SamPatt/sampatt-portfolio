@@ -132,7 +132,7 @@ function Resume() {
         </div>
 
         <p className="resume-summary">
-          I've spent 15 years building at the intersection of technology, communication, and community — from 
+          I&apos;ve spent 15 years building at the intersection of technology, communication, and community — from 
           founding a tech policy program in DC, to co-founding a venture-backed decentralized marketplace, to 
           writing about Bitcoin before most people had heard of it. Today I build AI-powered tools and write 
           about emerging technology, regularly reaching the front page of Hacker News.

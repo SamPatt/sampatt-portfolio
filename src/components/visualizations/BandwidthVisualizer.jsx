@@ -93,7 +93,6 @@ const BandwidthVisualizer = () => {
       const top = 40;
       const bottom = height - 40;
       const centerY = (top + bottom) / 2;
-      const amplitude = Math.min(48, (bottom - top) / 2 - 12);
       const edgePadding = Math.min(100, width * 0.12);
       const leftX = edgePadding;
       const rightX = width - edgePadding;
@@ -329,7 +328,6 @@ const BandwidthVisualizer = () => {
               const isActive = index < activeCells;
               return (
                 <span
-                  // eslint-disable-next-line react/no-array-index-key
                   key={index}
                   className={`bandwidth-viz-cell${isActive ? ' active' : ''}`}
                 />

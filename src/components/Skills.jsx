@@ -1,4 +1,3 @@
-import React from 'react';
 import Skill from './Skill';
 import * as Icons from '../assets';
 
@@ -7,7 +6,7 @@ function Skills() {
         <>
         <div className='skills-parent'>
         <div className="skills">
-            <h2>Technologies I've Used</h2>
+            <h2>Technologies I&apos;ve Used</h2>
             <div className="skillsGrid">
                 <Skill source={Icons.HTML} alt="The logo icon for HTML" title="HTML"/>
                 <Skill source={Icons.CSS} alt="The logo icon for CSS" title="CSS"/>

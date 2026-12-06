@@ -611,7 +611,7 @@ const DcAcEmWaveVisualizer = () => {
 
       {voltageType === 'dc' && (
         <div className="em-wave-viz-footnote">
-          DC creates a static electric field that doesn't radiate.
+          DC creates a static electric field that doesn&apos;t radiate.
         </div>
       )}
 

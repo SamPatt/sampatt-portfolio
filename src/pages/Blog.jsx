@@ -9,38 +9,29 @@ function Blog() {
   const showDrafts = searchParams.get('draft') === 'true';
 
   useEffect(() => {
+    let isActive = true;
+
     const loadBlogPosts = async () => {
       try {
-        const publishedModules = import.meta.glob('../content/blog/*.md');
-        const draftModules = import.meta.glob('../content/drafts/*.md');
-        const modules = showDrafts ? { ...publishedModules, ...draftModules } : publishedModules;
-        const posts = await Promise.all(
-          Object.keys(modules).map(async (path) => {
-            const mod = await modules[path]();
-            return {
-              slug: path.split('/').pop().replace('.md', ''),
-              isDraft: path.includes('/drafts/'),
-              html: mod.html,
-              attributes: mod.attributes
-            };
-          })
-        );
+        const { default: blogIndex } = await import('../generated/blog-index.json');
+        if (!isActive) return;
 
-        // Sort posts by date (falling back to created if date is not available)
-        posts.sort((a, b) => {
-          const dateA = a.attributes.date || a.attributes.created;
-          const dateB = b.attributes.date || b.attributes.created;
-          return new Date(dateB) - new Date(dateA);
-        });
+        const visiblePosts = showDrafts
+          ? blogIndex
+          : blogIndex.filter((post) => !post.isDraft);
 
-        setPosts(posts);
+        setPosts(visiblePosts);
       } catch (error) {
         console.error('Error loading blog posts:', error);
       }
     };
 
     loadBlogPosts();
-  }, []);
+
+    return () => {
+      isActive = false;
+    };
+  }, [showDrafts]);
 
   return (
     <div className="blog-container">
@@ -63,33 +54,22 @@ function Blog() {
             </div>
           )}
           <Link to={`/blog/${post.slug}`}>
-            <h1>{post.attributes.title}</h1>
+            <h1>{post.title}</h1>
           </Link>
           <div className="date">
-            {new Date(post.attributes.date || post.attributes.created).toLocaleDateString('en-US', {
+            {new Date(post.date || post.created).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'numeric',
               day: 'numeric',
               timeZone: 'UTC'
             })}
           </div>
-          {post.attributes.description && (
-            <p className="description">{post.attributes.description}</p>
+          {post.description && (
+            <p className="description">{post.description}</p>
           )}
           <div className="blog-preview">
-            {post.html
-              .replace(/<[^>]+>/g, '') // Remove HTML tags
-              .replace(/&quot;/g, '"') // Replace HTML entities
-              .replace(/&amp;/g, '&')
-              .replace(/&lt;/g, '<')
-              .replace(/&gt;/g, '>')
-              .split('\n')
-              .filter(line => line.trim()) // Remove empty lines
-              .slice(0, 2) // Take first two paragraphs
-              .join('\n')
-              .slice(0, 300) // Limit to 300 characters
-            }
-            {post.html.length > 300 ? '...' : ''}
+            {post.excerpt}
+            {post.truncated ? '...' : ''}
           </div>
           <Link to={`/blog/${post.slug}`} className="read-more">
             Read More →

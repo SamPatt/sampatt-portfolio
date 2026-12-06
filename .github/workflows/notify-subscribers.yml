@@ -1,116 +1,70 @@
 name: Notify Subscribers
+
 on:
   push:
     branches:
       - main
     paths:
       - 'src/content/blog/**'
+
 jobs:
   check-and-notify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
-      - name: Get changed files
-        id: changed-files
-        run: |
-          # Safer approach to get changed files
-          git diff --name-only --diff-filter=A HEAD~1 HEAD | grep -E 'src/content/blog/.*\.md$' | tr '\n' ' ' > changed_files.txt
-          echo "added_files=$(cat changed_files.txt)" >> $GITHUB_OUTPUT
-      - name: Set up Node.js
-        if: steps.changed-files.outputs.added_files != ''
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-          
-      - name: Install marked
-        if: steps.changed-files.outputs.added_files != ''
-        run: |
-          npm install marked
-          echo 'const marked = require("marked");
-          const content = process.argv[1];
-          console.log(marked.parse(content));' > render.js
+          fetch-depth: 0
 
-      - name: Create Campaign for New Posts
-        if: steps.changed-files.outputs.added_files != ''
+      - name: Get added blog posts
+        id: changed-files
         env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          ZERO_SHA="0000000000000000000000000000000000000000"
+          if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "$ZERO_SHA" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            RANGE="${BEFORE_SHA}..${AFTER_SHA}"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            RANGE="HEAD~1..HEAD"
+          else
+            RANGE=""
+          fi
+
+          if [ -n "$RANGE" ]; then
+            ADDED=$(git diff --name-only --diff-filter=A "$RANGE" -- 'src/content/blog/*.md' || true)
+          else
+            ADDED=""
+          fi
+
+          {
+            echo "added_files<<EOF"
+            echo "$ADDED"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+          if [ -n "$ADDED" ]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: steps.changed-files.outputs.has_files == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.changed-files.outputs.has_files == 'true'
+        run: npm ci
+
+      - name: Create and Send Campaigns for New Posts
+        if: steps.changed-files.outputs.has_files == 'true'
+        env:
+          ADDED_FILES: ${{ steps.changed-files.outputs.added_files }}
           LISTMONK_URL: ${{ secrets.LISTMONK_URL }}
           LISTMONK_USERNAME: ${{ secrets.LISTMONK_USERNAME }}
           LISTMONK_API_KEY: ${{ secrets.LISTMONK_API_KEY }}
-        run: |
-          for file in ${{ steps.changed-files.outputs.added_files }}; do
-            # Read the file content
-            content=$(cat $file)
-            
-            # Check for send_newsletter in frontmatter
-            send_newsletter=$(echo "$content" | sed -n '/^send_newsletter:/s/^send_newsletter: *//p' | tr -d '[:space:]')
-            
-            # Only proceed if send_newsletter is true
-            if [ "$send_newsletter" = "true" ]; then
-              # Extract title and description from frontmatter
-              title=$(echo "$content" | sed -n '/^title:/s/^title: *//p')
-              description=$(echo "$content" | sed -n '/^description:/s/^description: *//p')
-              
-              # Get preview and render markdown
-              preview_content=$(echo "$content" | awk '/^---$/{n++;next} n==2{p=p ORS $0} END{print p}' | head -n 3)
-              preview=$(node render.js "$preview_content" | tr '\n' ' ' | sed 's/"/\\"/g')
-              
-              # Get slug from filename
-              slug=$(basename "$file" .md)
-              
-              # Get available lists
-              echo "Fetching available lists..."
-              lists_response=$(curl -s -X GET \
-                -u "$LISTMONK_USERNAME:$LISTMONK_API_KEY" \
-                -H "Content-Type: application/json" \
-                "$LISTMONK_URL/api/lists")
-              echo "Lists response: $lists_response"
-              
-              # Get the first list ID
-              list_id=$(echo "$lists_response" | grep -o '"id":[0-9]*' | head -n1 | cut -d':' -f2)
-              echo "Using list ID: $list_id"
-              
-              # Create campaign JSON
-              json="{
-                \"name\": \"New Post: $title\",
-                \"subject\": \"New Blog Post: $title\",
-                \"lists\": [$list_id],
-                \"from_email\": \"Sam Patterson <newsletter@sampatt.com>\",
-                \"type\": \"regular\",
-                \"content_type\": \"richtext\",
-                \"body\": \"<h1>$title</h1><p>$description</p><p>$preview</p><p><a href=\\\"https://sampatt.com/blog/$slug\\\">Read more &rarr;</a></p>\",
-                \"status\": \"draft\"
-              }"
-              
-              # Create campaign
-              echo "Creating campaign..."
-              response=$(curl -s -X POST \
-                -u "$LISTMONK_USERNAME:$LISTMONK_API_KEY" \
-                -H "Content-Type: application/json" \
-                "$LISTMONK_URL/api/campaigns" \
-                -d "$json")
-              echo "Campaign creation response: $response"
-              
-              # Extract campaign ID and check for errors
-              if [[ $response == *"\"data\""* ]]; then
-                campaign_id=$(echo "$response" | grep -o '"id":[0-9]*' | head -n1 | cut -d':' -f2)
-                echo "Campaign created with ID: $campaign_id"
-                
-                # Start campaign
-                echo "Starting campaign..."
-                start_response=$(curl -s -X PUT \
-                  -u "$LISTMONK_USERNAME:$LISTMONK_API_KEY" \
-                  -H "Content-Type: application/json" \
-                  "$LISTMONK_URL/api/campaigns/$campaign_id/status" \
-                  -d '{"status":"running"}')
-                echo "Campaign start response: $start_response"
-                echo "Created and started campaign for: $title"
-              else
-                echo "Error creating campaign: $response"
-                exit 1
-              fi
-            else
-              echo "Skipping newsletter for $file (send_newsletter not set to true)"
-            fi
-          done
+          LISTMONK_LIST_ID: ${{ secrets.LISTMONK_LIST_ID }}
+        run: node scripts/notify-subscribers.js

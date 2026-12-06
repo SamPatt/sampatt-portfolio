@@ -11,7 +11,6 @@
  */
 
 import fs from 'fs';
-import path from 'path';
 
 // Check if file path is provided
 if (process.argv.length < 3) {
@@ -186,7 +185,6 @@ function findComplexCitations(content) {
   // Simple regex to find potential starting points
   const startPattern = /\([^(]*\[[^[]*\]\(/g;
   let startMatch;
-  let pos = 0;
   
   while ((startMatch = startPattern.exec(content)) !== null) {
     const startPos = startMatch.index;
@@ -244,12 +242,6 @@ function findComplexCitations(content) {
         text,
         url
       });
-      
-      // Move the search position forward
-      pos = citationEnd;
-    } else {
-      // If we can't find a matching closing parenthesis, move forward
-      pos = absoluteUrlStart + 1;
     }
   }
   
