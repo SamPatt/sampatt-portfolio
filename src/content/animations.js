@@ -10,6 +10,66 @@
 
 const animations = [
   {
+    slug: 'tsunamis',
+    title: 'The Last 100 Years of Tsunamis',
+    date: '2026-12-06',
+    duration: '1:23',
+    summary:
+      'Every tsunami NOAA records since 1926, with the great ones spreading across the oceans from the earthquake that set them off, and the death toll adding up.',
+    poster: '/media/animations/tsunamis/tsunamis-poster-v1.jpg',
+    player: '/media/animations/tsunamis/player.html',
+  },
+  {
+    slug: 'cyclones',
+    title: 'Every Major Hurricane Since 2000',
+    date: '2026-12-06',
+    duration: '1:24',
+    summary:
+      'Every storm since 2000 that reached Category 3 or stronger, worldwide (hurricanes, typhoons and cyclones), with a zoom into the biggest and a gauge for their peak winds.',
+    poster: '/media/animations/cyclones/cyclones-poster-v1.jpg',
+    player: '/media/animations/cyclones/player.html',
+  },
+  {
+    slug: 'fireballs',
+    title: 'Every Recorded Big Meteor Since 1994',
+    date: '2026-12-06',
+    duration: '1:23',
+    summary:
+      'Every meteor explosion US Government sensors have released since 1994, streaking in and bursting by energy, with the Chelyabinsk airburst traced along its real path.',
+    poster: '/media/animations/fireballs/fireballs-poster-v1.jpg',
+    player: '/media/animations/fireballs/player.html',
+  },
+  {
+    slug: 'wind-turbines',
+    title: 'Every Wind Turbine in America',
+    date: '2026-12-06',
+    duration: '1:10',
+    summary:
+      'All 76,997 wind turbines standing in the United States, appearing in the year they were built, as Texas overtakes California and the wind belt fills in.',
+    poster: '/media/animations/wind-turbines/wind-turbines-poster-v1.jpg',
+    player: '/media/animations/wind-turbines/player.html',
+  },
+  {
+    slug: 'eclipses',
+    title: 'Every Total Solar Eclipse Since 1900',
+    date: '2026-12-06',
+    duration: '1:20',
+    summary:
+      'Every total solar eclipse since 1900, the Moon\'s shadow racing along its path, with how long totality lasted and the one that darkened the most land.',
+    poster: '/media/animations/eclipses/eclipses-poster-v1.jpg',
+    player: '/media/animations/eclipses/player.html',
+  },
+  {
+    slug: 'v-weapons',
+    title: 'V-1 and V-2 Strikes on London',
+    date: '2026-12-06',
+    duration: '1:19',
+    summary:
+      'Flying bombs and rockets landing on South London, 1944 to 1945, from a dated incident log, each one flying in from its launch area before it hits.',
+    poster: '/media/animations/v-weapons/v-weapons-poster-v1.jpg',
+    player: '/media/animations/v-weapons/player.html',
+  },
+  {
     slug: 'world-cup-finals',
     title: 'Every World Cup Final',
     date: '2026-11-30',
