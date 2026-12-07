@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:kobe-sutra-scroll-1376-reassembled}}
+
 {{note:arthur-dove-undated-letters-1936}}
 
 {{note:rio-unidentified-parish-books-santo-antonio-sao-pedro}}
