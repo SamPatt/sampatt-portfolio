@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:utah-brochure-largest-suburban-tract-1893}}
+
 {{note:kobe-sutra-scroll-1376-reassembled}}
 
 {{note:arthur-dove-undated-letters-1936}}
