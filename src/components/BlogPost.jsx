@@ -127,6 +127,90 @@ function processShortcodes(rawHtml) {
   };
 }
 
+function populateEmbeddedNotePreview(contentElement, rawHtml, noteSlug, attributes = {}) {
+  const cleanedHtml = String(rawHtml || '').replace(
+    /\[\[(.*?)\]\]/g,
+    '<span class="wiki-link">$1</span>'
+  );
+
+  const parserContainer = document.createElement('div');
+  parserContainer.innerHTML = cleanedHtml;
+
+  // Remove headings and leading disclaimers/blockquotes from preview text
+  parserContainer.querySelectorAll('h1, blockquote').forEach((el) => el.remove());
+
+  // Extract first non-empty text paragraph (stripping inline images from the text excerpt)
+  let excerptParagraph = null;
+  const paragraphs = parserContainer.querySelectorAll('p');
+  for (const p of paragraphs) {
+    const clone = p.cloneNode(true);
+    clone.querySelectorAll('img').forEach((img) => img.remove());
+    if (clone.textContent.trim().length > 0) {
+      excerptParagraph = clone;
+      break;
+    }
+  }
+
+  contentElement.innerHTML = '';
+
+  if (excerptParagraph) {
+    contentElement.appendChild(excerptParagraph);
+  } else {
+    const fallbackText = parserContainer.textContent.trim();
+    const p = document.createElement('p');
+    p.textContent = fallbackText.length > 150 ? `${fallbackText.substring(0, 150)}...` : fallbackText;
+    contentElement.appendChild(p);
+  }
+
+  // Extract up to 2 preview images (explicit frontmatter preview_images, else inline note images, else frontmatter image)
+  const previewImages = [];
+  const seenSrcs = new Set();
+  const addPreviewImage = (src, alt = '') => {
+    const normalized = String(src || '').trim();
+    if (!normalized || seenSrcs.has(normalized) || previewImages.length >= 2) return;
+    seenSrcs.add(normalized);
+    previewImages.push({ src: normalized, alt: String(alt || '').trim() });
+  };
+
+  if (Array.isArray(attributes.preview_images) && attributes.preview_images.length > 0) {
+    attributes.preview_images.forEach((item) => {
+      if (typeof item === 'string') {
+        addPreviewImage(item, attributes.title || noteSlug);
+      } else if (item && typeof item === 'object' && item.src) {
+        addPreviewImage(item.src, item.alt || attributes.title || noteSlug);
+      }
+    });
+  } else {
+    parserContainer.querySelectorAll('img').forEach((img) => {
+      addPreviewImage(img.getAttribute('src'), img.getAttribute('alt'));
+    });
+    if (previewImages.length === 0 && typeof attributes.image === 'string' && attributes.image.trim()) {
+      addPreviewImage(attributes.image, attributes.title || noteSlug);
+    }
+  }
+
+  if (previewImages.length > 0) {
+    const mediaGrid = document.createElement('div');
+    mediaGrid.className = `embedded-note-media embedded-note-media--count-${previewImages.length}`;
+
+    previewImages.forEach(({ src, alt }) => {
+      const link = document.createElement('a');
+      link.href = `/notes/${noteSlug}`;
+      link.className = 'embedded-note-media-item';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt || attributes.title || noteSlug;
+      img.loading = 'lazy';
+
+      link.appendChild(img);
+      mediaGrid.appendChild(link);
+    });
+
+    contentElement.appendChild(mediaGrid);
+  }
+}
+
 function BlogPost() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -337,20 +421,7 @@ function BlogPost() {
           }
 
           if (contentElement) {
-            let previewHtml = mod.html
-              .replace(/<h1[^>]*>.*?<\/h1>/gi, '')
-              .replace(/<blockquote[\s\S]*?<\/blockquote>/gi, '')
-              .replace(/\[\[(.*?)\]\]/g, '<span class="wiki-link">$1</span>');
-
-            const firstParagraphMatch = previewHtml.match(/<p>(.*?)<\/p>/s);
-            if (firstParagraphMatch) {
-              previewHtml = `<p>${firstParagraphMatch[1]}</p>`;
-            } else {
-              const textContent = previewHtml.replace(/<[^>]*>/g, '');
-              previewHtml = `<p>${textContent.substring(0, 150)}...</p>`;
-            }
-
-            contentElement.innerHTML = previewHtml;
+            populateEmbeddedNotePreview(contentElement, mod.html, noteSlug, mod.attributes || {});
           }
 
           if (titleElement && mod.attributes.title) {
