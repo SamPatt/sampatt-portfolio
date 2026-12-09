@@ -10,6 +10,16 @@
 
 const animations = [
   {
+    slug: 'table-tennis',
+    title: 'Every Men\'s Table Tennis Final Since 2000',
+    date: '2026-12-09',
+    duration: '1:13',
+    summary:
+      'All 20 men\'s World Championship and Olympic singles finals since 2000, game by game on the table, with China winning 18 of them.',
+    poster: '/media/animations/table-tennis/table-tennis-poster-v1.jpg',
+    player: '/media/animations/table-tennis/player.html',
+  },
+  {
     slug: 'tsunamis',
     title: 'The Last 100 Years of Tsunamis',
     date: '2026-12-06',
