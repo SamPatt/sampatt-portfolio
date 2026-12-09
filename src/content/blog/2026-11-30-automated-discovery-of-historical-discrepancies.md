@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:invisible-east-misdated-deeds}}
+
 {{note:princeton-yemeni-manuscripts-three-unknowns-identified}}
 
 {{note:utah-brochure-largest-suburban-tract-1893}}
