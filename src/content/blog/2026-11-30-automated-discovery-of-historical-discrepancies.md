@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:frederick-douglass-cambria-berth-72}}
+
 {{note:invisible-east-misdated-deeds}}
 
 {{note:princeton-yemeni-manuscripts-three-unknowns-identified}}
