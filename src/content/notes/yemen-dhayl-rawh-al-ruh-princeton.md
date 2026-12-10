@@ -29,6 +29,10 @@ Under the year 1054 AH (1644 CE) the Princeton manuscript records a strange even
 
 > ودخلت سنة اربع وخمسين والف وفيها خسفت بقدرة الله تعالى مكان يسمى العشة من بلاد الاهجر جبال وصخرات … وهي تسير سيرا وتدك ما تحتها من الاحجار دكا ووصلت الى فوق الطريق ووقفت
 
+![The start of the entry for 1054 in the Princeton manuscript: "and the year four and fifty and a thousand began, and in it, by the power of God, … a place called al-ʿAshsha in the land of al-Ahjur … mountains and rocks"](/media/notes/yemen-dhayl-rawh-al-ruh-princeton/landslide-1054-entry.jpg)
+
+*Princeton University Library, YMDI ymdi_03_155, p. 6, courtesy of the Imam Zayd ibn Ali Cultural Foundation. Small crop reproduced for commentary.*
+
 "Then the year 1054 began. In it, by the power of God, mountains and rocks gave way at a place called al-ʿAshsha in the land of al-Ahjur … They moved along, crushing the stones beneath them, until they reached above the road and stopped."
 
 It names four witnesses who saw the rocks after they came to rest, and notes that the sky was clear and the sun bright. Then it insists the rocks did not fall like mountains that fall "from fear of God", or like those "struck by thunderbolts".
@@ -51,7 +55,7 @@ Several things remain open:
 - **The author.** Which son wrote the continuation is not settled.
 - **Unchecked sources.** We could not check the vHMML Reading Room (it needs a login), the Great Mosque catalogue, or al-Ḥibshī's bibliography of Yemeni writing. Any of them may already record this copy.
 
-Princeton's terms limit the images to personal use, so they are not reproduced here; the manuscript can be [viewed on Princeton's site](https://catalog.princeton.edu/catalog/9978496133506421).
+Princeton's terms limit the images to personal use; the crop above is a small excerpt shown for commentary. The full manuscript can be [viewed on Princeton's site](https://catalog.princeton.edu/catalog/9978496133506421).
 
 ## Sources
 

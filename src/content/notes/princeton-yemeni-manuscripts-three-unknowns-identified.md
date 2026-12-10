@@ -23,6 +23,10 @@ In fact it contains the *Baḥr* text itself. After each passage, below a red ru
 
 - **It starts where the printed volume starts.** The manuscript opens with *bismillāh* at the chapter on Friday prayer, which is the first page of the printed second volume. Its beginning is not missing.
 - **It copies the editor's footnote.** A note saying that Ibn al-Amīr wrote a treatise on the conditions of Friday prayer is an unsigned, numbered footnote added by the 1947 editor. The manuscript has it, keyed with a reference sign, at the foot of the same page of text.
+![The 1947 editor's footnote on Ibn al-Amīr's treatise, above, and the same note copied in the manuscript, below](/media/notes/princeton-yemeni-manuscripts-three-unknowns-identified/editor-footnote-print-vs-manuscript.jpg)
+
+*Above: al-Baḥr al-zakhkhār, vol. 2 (Sanaa, 1947; 1988 reprint), via the Internet Archive. Below: Princeton University Library, YMDI ymdi_02_39, image 9, courtesy of the Imam Zayd ibn Ali Cultural Foundation. Small crops reproduced for commentary.*
+
 - **It copies a page break.** On page 3 of the print, a sentence of Ibn Bahrān's commentary breaks off at the foot of the page. It resumes on page 4 only after page 4's block of *Baḥr* text. The manuscript reproduces that interruption: the commentary sentence stops, the next *Baḥr* passage follows, then the sentence carries on. No scribe working from a manuscript would split a sentence that way, but one copying the printed pages would.
 - **It stops where a printed page stops.** The last written page ends exactly at the foot of printed page 200, and the rest of the sheet is blank.
 
@@ -42,7 +46,7 @@ The third item (ymdi_02_38, al-Dhāriḥī library) is catalogued as a commentar
 
 As far as we can tell, none of the three identifications has been published, and Princeton's records leave all three open. The likeliest places for an earlier identification are the Zayd ibn Ali Foundation's own handlists of these family libraries and al-Ḥibshī's *Maṣādir al-fikr*, which we could not check.
 
-The images are licensed for personal use only, so none are reproduced here; the links below open them at Princeton.
+The images are licensed for personal use only; the crop above is a small excerpt shown for commentary. The links below open the full manuscripts at Princeton.
 
 ## Sources
 
