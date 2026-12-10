@@ -31,6 +31,10 @@ Item 2-30 is a narrow undated strip of six columns from chapter 127. Its catalog
 
 The strip's text stops exactly 34 characters before 2-25's text begins. The copyist wrote 17 characters to a column, so exactly two columns are lost between them. The ruled height, the column spacing and the hand match. The strip is part of the 1377 chapter, two columns before its end.
 
+![The two fragments side by side in reading order (right to left): the undated strip 2-30, a gap of two lost columns, then 2-25 with the end of chapter 127 and its colophon](/media/notes/kobe-sutra-scroll-1376-reassembled/fragments-2-25-and-2-30-chapter-127.jpg)
+
+*Kobe University Library, Komonjo hoi 2-25 and 2-30. Reduced crops reproduced for commentary.*
+
 ## Small date corrections
 
 - **Chapter 9 (2-26).** The catalogue could not read one character of the month in the colophon and described its parts instead. It is 蕤, in 蕤賓, the 5th month, which makes the date the 9th day of the 5th month of Eiwa 3 (about 15 June 1377).
@@ -42,7 +46,7 @@ All seven pieces in the "similar hand" group now have a place: chapter 29 (the s
 
 As far as we can tell, none of these joins has been published. The library's 2020 introduction to the collection groups only 2-18, 2-25 and 2-26 as the Kuwaichi sutra. Searches of CiNii, the National Diet Library and J-STAGE found nothing on the copy. The likeliest places for an earlier description are the local histories *Asago-chō shi* and *Hyōgo-ken shi* (medieval sources volume), which we could not see, and any conservation notes held by the library.
 
-The library asks for an application before its images are reused, so none are reproduced here. They can be viewed on its site through the links below.
+The library asks for an application before its images are reused; the crops above are reduced and shown only for commentary. The full images can be viewed on its site through the links below.
 
 ## Sources
 
