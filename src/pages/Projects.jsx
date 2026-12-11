@@ -2,6 +2,15 @@ import '../App.css';
 
 const projectsData = [
   {
+    id: 24,
+    title: 'Pancake Stack',
+    description: 'A cute pixel-art puzzle game for the Pebble Time 2. Slide the spatula under any pancake and flip everything above it to sort the stack in as few flips as you can. Every stack is random but always solvable, with an exact par, plus a new Daily stack each day and chiptune sounds from the watch speaker.',
+    year: '2026',
+    type: 'Game / Pebble / C',
+    store: 'https://apps.rePebble.com/2efb497284fe425781fd73fc',
+    image: '/media/projects/pancake-stack/pancake-stack-v1.png',
+  },
+  {
     id: 20,
     title: 'Agent Fleet & Agent Radio',
     description: 'I run Claude Code and Codex agents as scheduled, headless workers across my own machines and VPSes, with a fleet inventory they read and write. Agent Radio turns their updates into a private podcast on my phone; I reply by voice and the relay resumes the same agent thread.',
@@ -149,6 +158,14 @@ function Projects() {
                 {project.post && (
                   <a href={project.post} className="project-card-link">
                     Blog Post
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
+                {project.store && (
+                  <a href={project.store} target="_blank" rel="noopener noreferrer" className="project-card-link">
+                    Pebble App Store
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7" /><path d="M7 7h10v10" />
                     </svg>
