@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:operation-home-run-1956-rb47h-crews}}
+
 {{note:frederick-douglass-cambria-berth-72}}
 
 {{note:invisible-east-misdated-deeds}}
