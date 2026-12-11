@@ -10,7 +10,7 @@ tags:
 image: https://sampatt.com/media/notes/ruliad-life-p80-glider-gun-and-puffers/og-ruliad-life-p80-gun.png
 send_newsletter: 'false'
 type: blog
-last_edited: 2026-12-08T06:30:00.000Z
+last_edited: 2026-12-11T16:45:00.000Z
 created: 2026-12-08T06:30:00.000Z
 ---
 
@@ -39,5 +39,7 @@ We are looking for things that are genuinely rare, visually striking, or closer 
 The list below grows as new findings are verified, newest first.
 
 ## Findings
+
+{{note:ruliad-life-reversible-billiard-solitons-and-ghost-ships}}
 
 {{note:ruliad-life-p80-glider-gun-and-puffers}}
