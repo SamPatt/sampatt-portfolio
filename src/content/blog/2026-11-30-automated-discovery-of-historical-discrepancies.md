@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:clifton-asylum-commissioners-anonymous-patients-named}}
+
 {{note:niteroi-unidentified-registers-sao-pedro-da-aldeia}}
 
 {{note:operation-home-run-1956-rb47h-crews}}
