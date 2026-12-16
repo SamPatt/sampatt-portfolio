@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:berbice-1814-west-coast-plot-six-hanged-named}}
+
 {{note:clifton-asylum-commissioners-anonymous-patients-named}}
 
 {{note:niteroi-unidentified-registers-sao-pedro-da-aldeia}}
