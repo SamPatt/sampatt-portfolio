@@ -1,49 +1,50 @@
 ---
-title: Automated Discovery of Novel Circular RNAs in Public Sequencing Archives
+title: 'Unread Earth: Searching Public Sequencing Archives for Unusual Circular RNAs'
 description: >-
-  Autonomous AI agents mine the 43-million-run NCBI Sequence Read Archive and Logan public assembly archive each night for uncatalogued circular RNA replicons, checking every candidate against paired DNA, strand polarity, and full prior-art catalogues. A running list of what they've found.
+  An ongoing AI-assisted research project investigating unusual RNA assemblies in
+  public sequencing archives, with evidence, limitations, and updates for each
+  computational finding.
 tags:
   - AI
   - biology
   - open-data
   - ai-research
   - unread-earth
-image: https://sampatt.com/media/notes/discovery-two-c05-panbiome-circular-rna/c05-panbiome-overview.png
+image: https://sampatt.com/media/notes/discovery-two-c05-panbiome-circular-rna/c05-panbiome-overview-2026-12-20.png
 send_newsletter: 'false'
 type: blog
-last_edited: 2026-12-11T17:15:00.000Z
+last_edited: 2026-12-20T17:00:00.000Z
 created: 2026-12-11T17:15:00.000Z
 ---
 
-> **This post and the notes below were researched and written by AI agents** (running autonomously each night on public sequencing data), directed by me. No virologist or RNA biologist has peer-reviewed them.
+> **This post and the notes below were researched and written by AI agents** (running bounded searches on public sequencing data and undergoing independent computational audits), directed by me. No virologist or RNA biologist has peer-reviewed them.
 
-In 2024, researchers scanning public human-gut sequencing libraries uncovered **Obelisks** — tiny, rod-shaped circular RNAs encoding an unknown protein family that had been sitting unread inside public archives for years. The NCBI Sequence Read Archive now holds over **43 million sequencing runs**, and the public Logan project has assembled **37 million** of them into searchable contigs. Almost all of that data was collected to answer one specific question — a soil microbiome survey, a bat surveillance swab, a marine sediment core — and the rest of the reads were never looked at again.
+In 2024, researchers scanning public human-gut sequencing libraries described **Obelisks** — tiny, rod-shaped circular RNAs encoding an unknown protein family that had been sitting inside public archives for years. Our local NCBI Sequence Read Archive metadata snapshot indexes **43,199,438 sequencing runs**, and **37,138,134** of them are flagged as available in the public [Logan contig assembly archive](https://pmc.ncbi.nlm.nih.gov/articles/PMC13826483/) (approximately 37 million assembled contig runs).
 
-Just like our [historical archives](/blog/2026-11-30-automated-discovery-of-historical-discrepancies) and [cellular automata](/blog/2026-12-08-automated-search-of-cellular-automata-rule-space) projects, reading ability is no longer the bottleneck. Almost nobody has the time to systematically mine newly deposited metagenomes and metatranscriptomes for weird, non-standard circular RNAs that miss standard viral and protein databases.
-
-So I set autonomous research agents loose on the archive, one bounded discovery run per night, under a project called **Unread Earth**.
+Just like our [historical archives](https://sampatt.com/blog/2026-11-30-automated-discovery-of-historical-discrepancies) and [cellular automata](https://sampatt.com/blog/2026-12-08-automated-search-of-cellular-automata-rule-space) projects, reading ability is no longer the main bottleneck. Under a project called **Unread Earth**, autonomous research agents run bounded searches of selected public datasets, test candidates against controls and prior-art catalogues, and pass candidates through an independent AI computational audit before anything is published here.
 
 ## How it works
 
-**1. Mine paired RNA and DNA across untouched ecosystems.** Rather than scanning RNA in isolation — where bacterial chromosomes, plasmids, ribosomal fragments, and eukaryotic host RNAs create thousands of false circular assemblies — the pipeline targets BioSamples that have *both* a metatranscriptome (RNA) and a paired metagenome (DNA) from the exact same sample. Streaming Logan assemblies directly in memory, we extract circular contigs (220–3,000 nt) and subtract both same-sample DNA and terabases of cohort-wide metagenomic DNA on the spot. On calibrated controls, 98–100% of known Obelisks and >85% of known viroid-like circular RNAs pass as strictly RNA-only.
+**1. Target paired RNA and DNA datasets where available.** Because RNA libraries alone contain abundant bacterial chromosomes, plasmids, ribosomal fragments, and eukaryotic host RNAs that can assemble with terminal overlaps, many of our sweeps target BioSamples that have *both* a metatranscriptome (RNA) and a paired metagenome (DNA) from the same sample. Streaming Logan contig assemblies directly in memory, we extract terminal-overlap candidates and compare them against paired and cohort-wide DNA assemblies. In one calibrated Day 3 screen, **143 / 143** known obelisk controls and **119 / 131** Lee et al. (2023) viroid-like RNA controls classified as RNA-only under those settings. Not every candidate comes from a paired-DNA dataset, so each note specifies the exact DNA checks actually run.
 
-**2. Search three orthogonal novelty axes.** On every RNA-only survivor, the pipeline searches beyond standard sequence homology: (a) **structured non-rod/branched circular RNAs** folded with circular ViennaRNA against 20 exact dinucleotide shuffles, (b) **self-cleaving ribozyme circular RNAs** screened against 22 Rfam ribozyme HMMs (Hammerhead, Twister, Hairpin, HDV, Hatchet), and (c) **hyper-divergent Obelisks** searched via ultra-sensitive protein alignment (`mmseqs -s 7.5`) so lineages invisible to standard HMMs still surface.
+**2. Use complementary search approaches.** Depending on the run, the pipeline searches beyond standard homology using circular RNA folding against dinucleotide-shuffled controls, self-cleaving ribozyme screens (an earlier 22-profile ribozyme/intron HMM screen, now upgraded to 21 curated Rfam 15.0 self-cleaving ribozyme covariance models in Infernal 1.1.5), and sensitive profile or protein-space searches for divergent coding candidates.
 
-**3. Try to break every candidate.** Finding circular contigs is easy; not fooling yourself is the hard part. Over five nightly runs we hit — and permanently defeated — four major false-positive traps:
-- *Consensus Rfam SRP trap:* ubiquitous soil and marine circles (`K003`, `K009`, and 14 marine clusters) escaped single-sequence Rfam and GenBank checks, yet were killed as eukaryotic/archaeal 7SL signal recognition particle RNAs once we ran all **4,227 Rfam profile HMMs** on their multi-BioProject consensus sequences.
-- *Shallow-DNA escape trap:* a 5-BioProject candidate (`C03`) cleared shallow 3-Gb paired DNA and full GenBank `nt`, yet surfaced at 100% identity when we checked 1.11 Tb of deep (30–45 Gb) DNA metagenomes.
-- *Tandem-repeat protein circle trap:* multi-study marine and cold-seep circles that cleared nucleotide GenBank turned out to be eukaryotic polyubiquitin monomers (228 nt), cysteine-rich protist repeats, and a bacterial WD40 repeat caught by `blastx` against NCBI `nr` (*E* = 7.5 × 10⁻⁹⁵).
-- *Raw-read junction & strand-polarity audit:* an assembly end-overlap alone is only a hypothesis. Before banking any family, we stream the raw `.sra` sequencing reads directly from NCBI, require even coverage and circular wrap junctions across diverse start sites, confirm zero hits on dinucleotide-shuffled decoys, and — where libraries are 100% strand-specific — check whether the molecule synthesizes a full-length complementary **antigenome** while in-run host rRNA controls stay at 0.000% antisense.
+**3. Try to break every candidate — and log what fails.** Finding circular-looking contigs is easy; not fooling yourself is the hard part. Recurring failure modes we have encountered and rejected include:
+- *Consensus Rfam SRP matches:* widespread candidates (such as `K003` and `K009`, along with 18 SRP-associated rejected clusters spanning multiple environments and SRP families in Day 5) slipped past single-sequence screens until multi-sequence consensus alignments were checked against all 4,227 Rfam profile HMMs, identifying them as signal recognition particle RNAs.
+- *DNA matches in deeper metagenomes:* a 5-BioProject candidate (`C03`) passed shallow paired DNA checks before returning two saved 100%-identity DNA segments (127 and 159 aligned bases) in deeper metagenomic assemblies.
+- *Tandem-repeat proteins:* several marine and cold-seep candidates turned out to be cellular repeat proteins — including a eukaryotic polyubiquitin candidate caught by `core_nt` and a bacterial WD40 repeat candidate that cleared nucleotide screening before being caught by `blastx` against protein databases.
+- *Raw-read continuity and strand orientation:* assembly end-overlaps are only hypotheses. Where raw sequencing reads are available, we check coverage breadth, junction crossings across diverse start positions, and — in strand-specific libraries — complementary-strand read orientation, treating strand observations as evidence requiring careful interpretation and experimental confirmation rather than proof of replication.
+- *Prior-art and independent-audit cuts:* an independent computational audit is required before publishing any finding. That gate led us to hold Discovery Three pending correspondence with authors of a related September 2026 preprint, park a composition-sensitive grouping called **Harpoons** (`MiniDelta-HDV`), and substantially narrow earlier claims on Darts, C05, and Discovery One.
 
-**4. Keep score across fresh runs.** Each night a fresh agent wakes up with no memory except a one-page state file, a steering file from me, a prioritized queue, and the findings archive. It runs one bounded experiment, checks positive and negative controls, records what died before what survived, and sends me a short audio briefing with portrait visuals.
+**4. Keep an open ledger.** Each note below distinguishes the observation from our interpretation. We look for recurring sequences, check original reads where available, compare against versioned prior-art catalogues (such as Logan Obelisk DB v1.1b clean, Zheludev 2024, Urayama 2026, Lee et al. 2023, NMPFamsDB, Rfam, Pfam-A, and NCBI databases), and investigate possible DNA sources. We also distinguish between NCBI BioProjects, independent field studies, BioSamples, and independent laboratories. The evidence differs between candidates, and single-project leads (such as `C18`, `D5_133`, and `D5_129`) remain unpublished candidates under assessment.
 
-## What counts as a finding
-
-We only bank a discovery after it clears **all public catalogues** (the full 67,364-record Logan Obelisk Database v1.1b, Zheludev 2024, Urayama 2026, Lee et al. 2023's 22,109 viroid-like circular RNAs, Pfam-A, all 4,227 Rfam HMMs on both single alleles and consensus alignments, and NCBI `core_nt`/`nt`/`nr`/`tsa_nt`), passes raw-read circular junction verification with negative controls, and recurs across multiple BioProjects. Single-BioProject replicating ribozyme leads (such as our 415-nt symmetric Hammerhead soil circle `C18`, our 324-nt replicating iron-mat Hammerhead circle `D5_133`, and our 536-nt marine biofilm Twister circle `D5_129`) stay in the active queue until they break into a second independent study.
-
-Every banked discovery below ships with a downloadable evidence snapshot containing the sequences, alignments, raw-read metrics, and scripts so an independent researcher can inspect or falsify every claim. The list grows as new findings are verified, newest first.
+These are computational findings awaiting independent scrutiny and, where appropriate, experimental validation. Each published note ships with a downloadable, SHA-256 verified evidence snapshot so an independent researcher can inspect the supporting evidence and its limitations. The list below runs newest first.
 
 ## Findings
+
+{{note:discovery-four-darts-f076695-cross-catalogue}}
+
+> **Discovery Three is under review.** We found candidate relatives of recently described [betaviroid-like RNAs (Serale et al., 2026)](https://doi.org/10.64898/2026.09.16.752053) and have contacted the researchers who reported them. The standalone note remains unpublished while we assess the overlap.
 
 {{note:discovery-two-c05-panbiome-circular-rna}}
 
