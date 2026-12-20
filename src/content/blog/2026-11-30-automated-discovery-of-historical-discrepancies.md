@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:newberry-never-published-pamphlets-checked}}
+
 {{note:frus-redactions-the-cia-already-released}}
 
 {{note:de-vrede-1858-abraham-andries-shot-suriname}}
