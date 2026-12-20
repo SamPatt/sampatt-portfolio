@@ -38,6 +38,8 @@ The list below grows as new findings are verified, newest first.
 
 ## Findings
 
+{{note:frus-redactions-the-cia-already-released}}
+
 {{note:de-vrede-1858-abraham-andries-shot-suriname}}
 
 {{note:prince-rupert-nevis-1652-prize-john-and-mary}}
