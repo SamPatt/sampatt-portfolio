@@ -10,6 +10,146 @@
 
 const animations = [
   {
+    slug: 'meteorite-falls',
+    title: 'Every Meteorite People Saw Fall',
+    date: '2026-12-21',
+    duration: '1:25',
+    summary:
+      'All 1,105 meteorite falls that people saw and then recovered, from 861 to 2013, streaking in where they landed, from the Ensisheim stone of 1492 to Sikhote-Alin.',
+    poster: '/media/animations/meteorite-falls/meteorite-falls-poster-v1.jpg',
+    player: '/media/animations/meteorite-falls/player.html',
+  },
+  {
+    slug: 'landslides',
+    title: 'Every Fatal Landslide in NASA\'s Catalog',
+    date: '2026-12-21',
+    duration: '1:16',
+    summary:
+      'Every rain-triggered landslide with reported deaths in NASA\'s Global Landslide Catalog, 2007 to 2020, with the death toll adding up to 20,963.',
+    poster: '/media/animations/landslides/landslides-poster-v1.jpg',
+    player: '/media/animations/landslides/player.html',
+  },
+  {
+    slug: 'st-helens-1980',
+    title: 'Mount St. Helens: The Quakes Before the Blast',
+    date: '2026-12-21',
+    duration: '1:26',
+    summary:
+      'All 166 earthquakes of magnitude 4.2 or more under the summit in the two months before 18 May 1980, then the bulge, the collapse and the lateral blast.',
+    poster: '/media/animations/st-helens-1980/st-helens-1980-poster-v1.jpg',
+    player: '/media/animations/st-helens-1980/player.html',
+  },
+  {
+    slug: 'solar-flares',
+    title: 'Every Big Solar Flare Since 1976',
+    date: '2026-12-21',
+    duration: '1:29',
+    summary:
+      'All 599 X-class solar flares in NOAA\'s records, flaring where they happened on the Sun across five sunspot cycles, with real images of the biggest.',
+    poster: '/media/animations/solar-flares/solar-flares-poster-v1.jpg',
+    player: '/media/animations/solar-flares/player.html',
+  },
+  {
+    slug: 'super-outbreak-2011',
+    title: 'Every Tornado of 27 April 2011',
+    date: '2026-12-21',
+    duration: '1:18',
+    summary:
+      'The most tornadoes in one day in US records: 207 tracks drawn across the South as they happened, 15 of them rated EF4 or EF5.',
+    poster: '/media/animations/super-outbreak-2011/super-outbreak-2011-poster-v1.jpg',
+    player: '/media/animations/super-outbreak-2011/player.html',
+  },
+  {
+    slug: 'nuclear-tests',
+    title: 'Every Nuclear Test, 1945 to 2017',
+    date: '2026-12-21',
+    duration: '1:29',
+    summary:
+      'All 2,055 nuclear tests, from Trinity to North Korea\'s last, with Trinity and Tsar Bomba shown to scale.',
+    poster: '/media/animations/nuclear-tests/nuclear-tests-poster-v1.jpg',
+    player: '/media/animations/nuclear-tests/player.html',
+  },
+  {
+    slug: 'us-polio',
+    title: 'US Polio, From the 1952 Peak to Zero',
+    date: '2026-12-21',
+    duration: '1:17',
+    summary:
+      'Polio cases state by state from 1928, the 1952 peak of 57,879, the vaccine, and the last wild polio cases caught in the US in 1979.',
+    poster: '/media/animations/us-polio/us-polio-poster-v1.jpg',
+    player: '/media/animations/us-polio/player.html',
+  },
+  {
+    slug: 'blizzards',
+    title: 'Every US Blizzard Report Since 1996',
+    date: '2026-12-21',
+    duration: '1:30',
+    summary:
+      'All 15,436 blizzard reports in NOAA\'s storm records for the lower 48, from the Groundhog Day Blizzard to 37 straight hours in Buffalo.',
+    poster: '/media/animations/blizzards/blizzards-poster-v1.jpg',
+    player: '/media/animations/blizzards/player.html',
+  },
+  {
+    slug: 'hail-damage',
+    title: 'Every Report of 4-Inch Hail Since 2000',
+    date: '2026-12-21',
+    duration: '1:26',
+    summary:
+      'Every NOAA report of hail at least 4 inches across in the lower 48 since 2000, with the 7- and 8-inch US records shown at full size.',
+    poster: '/media/animations/hail-damage/hail-damage-poster-v1.jpg',
+    player: '/media/animations/hail-damage/player.html',
+  },
+  {
+    slug: 'federal-debt',
+    title: 'US Federal Debt, 1790 to Today',
+    date: '2026-12-21',
+    duration: '1:00',
+    summary:
+      'Total US federal debt on a fixed scale and a constant clock, from $71 million in 1790 to $40.86 trillion in 2026.',
+    poster: '/media/animations/federal-debt/federal-debt-poster-v1.jpg',
+    player: '/media/animations/federal-debt/player.html',
+  },
+  {
+    slug: 'home-prices',
+    title: 'How Long Each County Took to Regain Its Home-Price Peak',
+    date: '2026-12-21',
+    duration: '1:15',
+    summary:
+      '2,365 US counties fall below their 2000 to 2011 home-price high and climb back; the median county waited 10 years.',
+    poster: '/media/animations/home-prices/home-prices-poster-v1.jpg',
+    player: '/media/animations/home-prices/player.html',
+  },
+  {
+    slug: 'vehicle-recalls',
+    title: 'Every US Recall of a Million Vehicles or More',
+    date: '2026-12-21',
+    duration: '1:15',
+    summary:
+      'All 170 US vehicle recalls of 1 million or more vehicles since 1967, adding up to 346,735,401 potentially affected vehicles, by maker.',
+    poster: '/media/animations/vehicle-recalls/vehicle-recalls-poster-v1.jpg',
+    player: '/media/animations/vehicle-recalls/player.html',
+  },
+  {
+    slug: 'grocery-prices',
+    title: 'Eggs vs Bread, Every Month Since 1980',
+    date: '2026-12-21',
+    duration: '1:29',
+    summary:
+      'A dozen eggs against a pound of white bread in US average prices, every month from 1980 to 2025. Eggs were cheaper in only 38 of 551 months.',
+    poster: '/media/animations/grocery-prices/grocery-prices-poster-v1.jpg',
+    player: '/media/animations/grocery-prices/player.html',
+  },
+  {
+    slug: 'bank-failures',
+    title: 'Every US Bank Failure Since 1934',
+    date: '2026-12-21',
+    duration: '1:25',
+    summary:
+      'All 3,527 FDIC-insured bank and thrift failures since 1934, at their headquarters, holding $1.93 trillion in assets when they failed.',
+    poster: '/media/animations/bank-failures/bank-failures-poster-v1.jpg',
+    player: '/media/animations/bank-failures/player.html',
+  },
+  {
     slug: 'table-tennis',
     title: 'Every Men\'s Table Tennis Final Since 2000',
     date: '2026-12-09',
