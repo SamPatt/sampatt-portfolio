@@ -19,10 +19,14 @@ const projectsData = [
   },
   {
     id: 23,
-    title: 'NO-CAP: Open Claims Accountability',
-    description: 'Funded by a Mercatus Center Resilient Societies grant. A voluntary protocol that lets institutions attach structured, revisitable metadata to serious empirical and predictive claims, with AI acting as an editor and archivist rather than a truth judge. Draft standard, claim-entry template and AI-assisted workflows; final report due December 2026.',
+    title: 'NO-CAP',
+    description: 'A simple standard for publishing claims about the future: include a few specific predictions and a date to check them. Includes a paper, a toolkit and a public registry of predictions. Funded by a Mercatus Center Resilient Societies grant.',
     year: '2026',
     type: 'Research / AI workflows / Policy',
+    site: 'https://nocap.page',
+    paper: 'https://nocap.page/paper/',
+    git: 'https://github.com/SamPatt/nocap.page',
+    image: '/media/projects/no-cap/no-cap-v1.png',
   },
   {
     id: 10,
@@ -147,6 +151,22 @@ function Projects() {
               <h2 className="project-card-title">{project.title}</h2>
               <p className="project-card-desc">{project.description}</p>
               <div className="project-card-links">
+                {project.site && (
+                  <a href={project.site} target="_blank" rel="noopener noreferrer" className="project-card-link">
+                    Website
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
+                {project.paper && (
+                  <a href={project.paper} target="_blank" rel="noopener noreferrer" className="project-card-link">
+                    Paper
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
                 {project.git && (
                   <a href={project.git} target="_blank" rel="noopener noreferrer" className="project-card-link">
                     GitHub

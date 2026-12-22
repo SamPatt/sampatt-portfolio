@@ -64,6 +64,11 @@ const grants = [
 
 const writing = [
   {
+    title: 'NO-CAP: Reducing Claim Debt',
+    note: 'Paper funded by the Mercatus Center, 2026',
+    link: 'https://nocap.page/paper/'
+  },
+  {
     title: 'o3 Beats a Master-Level GeoGuessr Player — Even with Fake EXIF Data',
     note: '#1 on Hacker News',
     link: '/blog/2025-04-28-can-o3-beat-a-geoguessr-master'

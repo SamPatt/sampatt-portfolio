@@ -23,7 +23,7 @@ function About() {
             Technical builder & communicator working at the intersection of AI, decentralization, and privacy.
           </h1>
           <p>
-            I&apos;m Sam Patterson. I&apos;ve been building things at the edge of technology for about 15 years now — started in tech policy at a DC think tank, then co-founded <a href="https://www.usv.com/writing/2015/06/introducing-ob1/" target="_blank" rel="noopener noreferrer">OB1</a> and helped build OpenBazaar, a decentralized marketplace backed by Andreessen Horowitz and Union Square Ventures. Somewhere in there I wrote one of the first books on Bitcoin. More recently I was an Apart Labs Fellow doing AI safety research.
+            I&apos;m Sam Patterson. I&apos;ve been building things at the edge of technology for about 15 years now — started in tech policy at a DC think tank, then co-founded <a href="https://www.usv.com/writing/2015/06/introducing-ob1/" target="_blank" rel="noopener noreferrer">OB1</a> and helped build OpenBazaar, a decentralized marketplace backed by Andreessen Horowitz and Union Square Ventures. Somewhere in there I wrote one of the first books on Bitcoin. More recently I was an Apart Labs Fellow doing AI safety research. In 2026 I wrote <a href="https://nocap.page" target="_blank" rel="noopener noreferrer">NO-CAP</a>, a standard for making published predictions checkable, with a grant from the Mercatus Center.
           </p>
           <p>
             These days I build AI-powered tools and write about emerging technology — my posts regularly hit the front page of Hacker News. I&apos;m always looking for interesting problems and good people to work with.

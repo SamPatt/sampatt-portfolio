@@ -7,6 +7,11 @@ const portfolioData = {
     title: 'Research',
     items: [
       {
+        title: 'NO-CAP: Reducing Claim Debt',
+        description: 'Mercatus Center Resilient Societies grant, 2026.',
+        link: 'https://nocap.page/paper/'
+      },
+      {
         title: 'Artificial Advocates: Biasing Democratic Feedback Using AI',
         description: 'Lead author. Apart Research, 2025.',
         link: artificialAdvocatesPdf
