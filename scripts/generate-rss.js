@@ -153,9 +153,15 @@ export function renderMarkdownForFeed(markdown, options = {}) {
   return rendered.replace(/\[\^[0-9a-zA-Z_-]+\]/g, '');
 }
 
+// The id in a post's NO-CAP box line, as printed by nocap.page/tools/nocap.py
+export function findNocapId(markdown) {
+  const line = String(markdown || '').match(/^\*\*NO-CAP\*\* ·.*$/m);
+  return line?.[0].match(/`(nc-[0-9a-f]{12})`/)?.[1] || '';
+}
+
 export function renderOgHtml(
   templateHtml,
-  { title, description = '', url, image = '', type = 'article', siteTitleSuffix = ' - Sam Patterson' }
+  { title, description = '', url, image = '', type = 'article', nocapId = '', siteTitleSuffix = ' - Sam Patterson' }
 ) {
   const safeTitle = escapeHtml(String(title || 'Sam Patterson').trim());
   const safeDescription = escapeHtml(String(description || '').trim());
@@ -202,6 +208,10 @@ export function renderOgHtml(
     /<meta name="description" content="[^"]*"/,
     () => `<meta name="description" content="${safeDescription}"`
   );
+  // The registry's check looks for a post's NO-CAP id in the HTML, which otherwise only has the app shell.
+  if (nocapId) {
+    html = html.replace('</head>', () => `  <meta name="nocap" content="${escapeHtml(nocapId)}" />\n  </head>`);
+  }
   // The template's 1200x630 size tags only describe the og cards; drop them for any other image.
   if (!safeImage.includes('/media/og/')) {
     html = html.replace(/[ \t]*<meta property="og:image:(?:width|height)" content="[^"]*" \/>\n?/g, '');
@@ -429,7 +439,7 @@ export async function generateRSSFeed({
   const indexHtml = fs.readFileSync(path.join(outputDir, 'index.html'), 'utf8');
   const blogsData = {};
 
-  for (const { slug, frontmatter } of posts) {
+  for (const { slug, frontmatter, postContent } of posts) {
     const title = String(frontmatter.title || 'Untitled').trim();
     const description = String(frontmatter.description || '').trim();
     const rawImage = frontmatter.image || null;
@@ -444,13 +454,14 @@ export async function generateRSSFeed({
 
   // Generate per-post OG HTML files
   let blogHtmlCount = 0;
-  for (const { slug, frontmatter } of posts) {
+  for (const { slug, frontmatter, postContent } of posts) {
     const postHtml = renderOgHtml(indexHtml, {
       title: frontmatter.title || 'Untitled',
       description: frontmatter.description || '',
       url: `${SITE_URL}/blog/${slug}`,
       image: resolveAbsoluteUrl(frontmatter.image) || ogImage('blog'),
       type: 'article',
+      nocapId: findNocapId(postContent),
     });
 
     const postDir = path.join(outputDir, 'blog', slug);

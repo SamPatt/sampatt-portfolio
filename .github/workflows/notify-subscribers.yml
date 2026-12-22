@@ -6,6 +6,13 @@ on:
       - main
     paths:
       - 'src/content/blog/**'
+  # Send one already-published post by hand (it still needs send_newsletter: true)
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Post to send, e.g. src/content/blog/my-post.md'
+        required: true
+        type: string
 
 jobs:
   check-and-notify:
@@ -20,6 +27,7 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
+          MANUAL_FILE: ${{ inputs.file }}
         run: |
           ZERO_SHA="0000000000000000000000000000000000000000"
           if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "$ZERO_SHA" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
@@ -30,7 +38,9 @@ jobs:
             RANGE=""
           fi
 
-          if [ -n "$RANGE" ]; then
+          if [ -n "$MANUAL_FILE" ]; then
+            ADDED="$MANUAL_FILE"
+          elif [ -n "$RANGE" ]; then
             ADDED=$(git diff --name-only --diff-filter=A "$RANGE" -- 'src/content/blog/*.md' || true)
           else
             ADDED=""
@@ -66,5 +76,5 @@ jobs:
           LISTMONK_URL: ${{ secrets.LISTMONK_URL }}
           LISTMONK_USERNAME: ${{ secrets.LISTMONK_USERNAME }}
           LISTMONK_API_KEY: ${{ secrets.LISTMONK_API_KEY }}
-          LISTMONK_LIST_ID: ${{ secrets.LISTMONK_LIST_ID }}
+          LISTMONK_LIST_ID: ${{ secrets.LISTMONK_LIST_ID || '1' }}
         run: node scripts/notify-subscribers.js

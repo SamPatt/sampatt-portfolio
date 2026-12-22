@@ -245,6 +245,17 @@ export async function processBlogFile(
   return { status: 'running', slug: post.slug, campaignId, payload };
 }
 
+// Netlify deploys while this runs; wait for the post's own page so the email never links to a missing post.
+export async function waitForPost(slug, { fetchImpl = globalThis.fetch, tries = 60, delayMs = 5000 } = {}) {
+  const url = `https://sampatt.com/blog/${encodeURIComponent(slug)}`;
+  for (let i = 0; i < tries; i++) {
+    const html = await fetchImpl(`${url}?check=${i}`).then((r) => (r.ok ? r.text() : ''), () => '');
+    if (html.includes(`<meta property="og:url" content="${url}"`)) return;
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+  throw new Error(`${url} is not live; newsletter not sent`);
+}
+
 export function parseCliArgs(argv) {
   const options = {
     isTest: false,
@@ -283,6 +294,8 @@ async function main() {
   }
 
   for (const file of options.files) {
+    const post = parseBlogPost(fs.readFileSync(file, 'utf8'), file);
+    if (post.sendNewsletter && !options.isTest && !options.dryRun) await waitForPost(post.slug);
     await processBlogFile(file, options);
   }
 }

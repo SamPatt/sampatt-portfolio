@@ -39,7 +39,8 @@ function slugifyHeading(text) {
 }
 
 function processShortcodes(rawHtml) {
-  let processedHtml = rawHtml;
+  // The NO-CAP box (nocap.page): the line the entry tool prints, styled as a card
+  let processedHtml = rawHtml.replace(/<p>(?=<strong>NO-CAP<\/strong> ·)/g, '<p class="nocap-box">');
 
   // Embedded notes
   const noteEmbedRegex = /\{\{note:([a-zA-Z0-9-]+)\}\}/g;
